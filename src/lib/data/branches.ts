@@ -1,0 +1,73 @@
+import { Branch } from "@/lib/types";
+
+export const branches: Branch[] = [
+  {
+    id: "singida",
+    name: "Singida (Head Office & Factory)",
+    region: "Singida",
+    address: "Utemini, Singida, P.O. Box 302, Singida, Tanzania",
+    phone: ["+255 677 107 378", "+255 713 730 268"],
+    whatsapp: "255677107378",
+    lat: -4.818,
+    lng: 34.7433,
+    hours: "Mon – Sat: 8:00 AM – 6:00 PM",
+    deliveryAreas: ["Singida Urban", "Singida Rural", "Manyoni", "Iramba"],
+    products: ["retail-refined-sunflower-oil", "wholesale-cartons", "industrial-bulk-supply"],
+  },
+  {
+    id: "arusha",
+    name: "Arusha Branch",
+    region: "Arusha",
+    address: "Arusha City, Tanzania",
+    phone: ["+255 677 107 380"],
+    whatsapp: "255677107380",
+    lat: -3.3869,
+    lng: 36.683,
+    hours: "Mon – Sat: 8:00 AM – 6:00 PM",
+    deliveryAreas: ["Arusha City", "Meru", "Karatu", "Moshi"],
+    products: ["retail-refined-sunflower-oil", "wholesale-cartons"],
+  },
+  {
+    id: "dodoma",
+    name: "Dodoma Branch",
+    region: "Dodoma",
+    address: "Dodoma City, Tanzania",
+    phone: ["0787 225 050"],
+    whatsapp: "255787225050",
+    lat: -6.163,
+    lng: 35.7516,
+    hours: "Mon – Sat: 8:00 AM – 6:00 PM",
+    deliveryAreas: ["Dodoma Urban", "Bahi", "Chamwino", "Kondoa"],
+    products: ["retail-refined-sunflower-oil", "wholesale-cartons", "industrial-bulk-supply"],
+  },
+  {
+    id: "mwanza",
+    name: "Mwanza Branch",
+    region: "Mwanza",
+    address: "Mwanza City, Tanzania",
+    phone: ["+255 693 268 800", "+255 621 073 201"],
+    whatsapp: "255693268800",
+    lat: -2.5164,
+    lng: 32.9175,
+    hours: "Mon – Sat: 8:00 AM – 6:00 PM",
+    deliveryAreas: ["Mwanza City", "Ilemela", "Nyamagana", "Magu"],
+    products: ["retail-refined-sunflower-oil", "wholesale-cartons"],
+  },
+  {
+    id: "dar-es-salaam",
+    name: "Dar es Salaam Branch",
+    region: "Dar es Salaam",
+    address: "Dar es Salaam, Tanzania",
+    phone: ["0715 489 668", "0716 222 223"],
+    whatsapp: "255715489668",
+    lat: -6.7924,
+    lng: 39.2083,
+    hours: "Mon – Sat: 8:00 AM – 6:30 PM",
+    deliveryAreas: ["Dar es Salaam", "Kinondoni", "Ilala", "Temeke", "Ubungo", "Kigamboni"],
+    products: ["retail-refined-sunflower-oil", "wholesale-cartons", "industrial-bulk-supply"],
+  },
+];
+
+export function getBranch(id: string) {
+  return branches.find((b) => b.id === id);
+}
