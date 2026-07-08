@@ -1,6 +1,5 @@
 import { MetadataRoute } from "next";
 import { products } from "@/lib/data/products";
-import { recipes } from "@/lib/data/recipes";
 
 const SITE_URL = "https://www.singidafresh.example";
 
@@ -12,7 +11,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/distributors",
     "/branches",
     "/about",
-    "/recipes",
     "/contact",
     "/cart",
   ].map((route) => ({
@@ -25,10 +23,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const recipeRoutes = recipes.map((r) => ({
-    url: `${SITE_URL}/recipes/${r.slug}`,
-    lastModified: new Date(),
-  }));
-
-  return [...staticRoutes, ...productRoutes, ...recipeRoutes];
+  return [...staticRoutes, ...productRoutes];
 }

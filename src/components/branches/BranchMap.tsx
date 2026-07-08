@@ -5,6 +5,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Branch } from "@/lib/types";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { useLanguage } from "@/lib/i18n/LanguageContext";
 
 function pinIcon(highlighted: boolean) {
   const color = highlighted ? "#F5B301" : "#123B22";
@@ -27,6 +28,7 @@ export function BranchMap({
   branches: Branch[];
   highlightId?: string;
 }) {
+  const { t } = useLanguage();
   const center: [number, number] = highlightId
     ? (() => {
         const b = branches.find((br) => br.id === highlightId);
@@ -49,15 +51,15 @@ export function BranchMap({
               <p className="mt-1 text-xs">{branch.hours}</p>
               <div className="mt-2 flex gap-2">
                 <a href={`tel:${branch.phone[0].replace(/\s/g, "")}`} className="text-xs font-semibold text-green-800 underline">
-                  Call
+                  {t.common.call}
                 </a>
                 <a
-                  href={buildWhatsAppLink(branch.whatsapp, `Hello, I'd like to order from the ${branch.name}.`)}
+                  href={buildWhatsAppLink(branch.whatsapp, `${t.whatsappMsg.orderFromBranch} ${branch.name}.`)}
                   target="_blank"
                   rel="noreferrer"
                   className="text-xs font-semibold text-green-600 underline"
                 >
-                  WhatsApp
+                  {t.common.whatsapp}
                 </a>
                 <a
                   href={`https://www.google.com/maps/search/?api=1&query=${branch.lat},${branch.lng}`}
@@ -65,7 +67,7 @@ export function BranchMap({
                   rel="noreferrer"
                   className="text-xs font-semibold text-gold-700 underline"
                 >
-                  Directions
+                  {t.common.directions}
                 </a>
               </div>
             </div>

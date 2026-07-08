@@ -6,33 +6,19 @@ import { CartLine } from "@/lib/types";
 
 interface CartState {
   items: CartLine[];
-  couponCode: string | null;
   deliveryNotes: string;
   addItem: (item: Omit<CartLine, "id">) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   setDeliveryNotes: (notes: string) => void;
-  applyCoupon: (code: string | null) => void;
   clearCart: () => void;
   totalItems: () => number;
-  subtotal: () => number;
-}
-
-const COUPONS: Record<string, number> = {
-  FRESH10: 0.1,
-  SINGIDA5: 0.05,
-};
-
-export function getCouponDiscountRate(code: string | null) {
-  if (!code) return 0;
-  return COUPONS[code.toUpperCase()] ?? 0;
 }
 
 export const useCartStore = create<CartState>()(
   persist(
     (set, get) => ({
       items: [],
-      couponCode: null,
       deliveryNotes: "",
       addItem: (item) =>
         set((state) => {
@@ -60,10 +46,8 @@ export const useCartStore = create<CartState>()(
             .filter((line) => line.quantity > 0),
         })),
       setDeliveryNotes: (notes) => set({ deliveryNotes: notes }),
-      applyCoupon: (code) => set({ couponCode: code }),
-      clearCart: () => set({ items: [], couponCode: null, deliveryNotes: "" }),
+      clearCart: () => set({ items: [], deliveryNotes: "" }),
       totalItems: () => get().items.reduce((sum, line) => sum + line.quantity, 0),
-      subtotal: () => get().items.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0),
     }),
     { name: "singida-fresh-cart" }
   )

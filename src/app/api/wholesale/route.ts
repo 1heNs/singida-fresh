@@ -21,6 +21,9 @@ export async function POST(request: NextRequest) {
     region: body.region,
     buyerType: body.buyerType,
     monthlyVolume: body.monthlyVolume,
+    productName: body.productName || undefined,
+    sizeLabel: body.sizeLabel || undefined,
+    cartons: body.cartons || undefined,
     message: body.message || undefined,
     status: "new",
   };
@@ -38,6 +41,9 @@ export async function POST(request: NextRequest) {
         <p><strong>Region:</strong> ${wholesaleRequest.region}</p>
         <p><strong>Buyer Type:</strong> ${wholesaleRequest.buyerType}</p>
         <p><strong>Monthly Volume:</strong> ${wholesaleRequest.monthlyVolume}</p>
+        ${wholesaleRequest.productName ? `<p><strong>Product:</strong> ${wholesaleRequest.productName}</p>` : ""}
+        ${wholesaleRequest.sizeLabel ? `<p><strong>Size:</strong> ${wholesaleRequest.sizeLabel}</p>` : ""}
+        ${wholesaleRequest.cartons ? `<p><strong>Cartons:</strong> ${wholesaleRequest.cartons}</p>` : ""}
         ${wholesaleRequest.message ? `<p><strong>Message:</strong> ${wholesaleRequest.message}</p>` : ""}
       </div>
     `,

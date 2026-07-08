@@ -6,7 +6,6 @@ import {
   LucideIcon,
   MapPin,
   Sun,
-  UtensilsCrossed,
 } from "lucide-react";
 
 const TONES = {
@@ -15,7 +14,6 @@ const TONES = {
   factory: "from-green-800 via-green-900 to-green-950",
   people: "from-green-600 via-green-700 to-green-900",
   map: "from-green-900 via-green-950 to-black",
-  recipe: "from-amber via-gold-600 to-green-900",
 } as const;
 
 const ICONS: Record<keyof typeof TONES, LucideIcon> = {
@@ -24,7 +22,6 @@ const ICONS: Record<keyof typeof TONES, LucideIcon> = {
   factory: Factory,
   people: Handshake,
   map: MapPin,
-  recipe: UtensilsCrossed,
 };
 
 export function PlaceholderArt({

@@ -4,6 +4,8 @@ import "./globals.css";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { FloatingButtons } from "@/components/layout/FloatingButtons";
+import { AssistantWidget } from "@/components/assistant/AssistantWidget";
+import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 
 const fraunces = Fraunces({
   variable: "--font-fraunces",
@@ -50,7 +52,7 @@ export const metadata: Metadata = {
 const organizationSchema = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Singida Fresh (Wildflowers Ltd)",
+  name: "Singida Fresh (Wild Flower Grains and Oil Mills)",
   url: SITE_URL,
   slogan: "Pure. Healthy. Everyday.",
   email: "singidafreshoil@gmail.com",
@@ -73,10 +75,13 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
         />
-        <Header />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <FloatingButtons />
+        <LanguageProvider>
+          <Header />
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <FloatingButtons />
+          <AssistantWidget />
+        </LanguageProvider>
       </body>
     </html>
   );

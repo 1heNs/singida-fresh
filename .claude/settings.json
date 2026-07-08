@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(powershell -NoProfile -Command \"echo test\")",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(chromium-cli --help)",
+      "PowerShell(Get-Command chromium-cli -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Command npx -ErrorAction SilentlyContinue)",
+      "PowerShell(& \"C:\\\\Users\\\\1he\\\\AppData\\\\Local\\\\nodejs-portable\\\\node-v24.18.0-win-x64\\\\npm.cmd\" run lint 2>&1)",
+      "PowerShell(& \"C:\\\\Users\\\\1he\\\\AppData\\\\Local\\\\nodejs-portable\\\\node-v24.18.0-win-x64\\\\npm.cmd\" run lint)",
+      "PowerShell(Get-NetTCPConnection -LocalPort 3002 -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Process -Name node -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-Process -Id 13744 -ErrorAction SilentlyContinue)",
+      "PowerShell(Get-CimInstance Win32_Process -Filter \"Name='node.exe'\")",
+      "PowerShell(Get-NetTCPConnection -LocalPort 3000,3001,3002 -ErrorAction SilentlyContinue)",
+      "PowerShell(try { $r = Invoke-WebRequest -Uri \"http://localhost:3000\" -UseBasicParsing -TimeoutSec 40; \"STATUS: $\\($r.StatusCode\\)\"; \\($r.Content -match 'logo\\\\.png'\\) } catch { \"ERROR: $_\" })",
+      "PowerShell(& \"C:\\\\Users\\\\1he\\\\AppData\\\\Local\\\\nodejs-portable\\\\node-v24.18.0-win-x64\\\\node.exe\" \"c:\\\\Users\\\\1he\\\\singida-fresh\\\\node_modules\\\\typescript\\\\bin\\\\tsc\" --noEmit -p \"c:\\\\Users\\\\1he\\\\singida-fresh\\\\tsconfig.json\")",
+      "PowerShell(Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue)",
+      "PowerShell(Stop-Process -Id 420,10840,588 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\1he\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-1he-singida-fresh\\\\9ce4b554-9412-41b1-81ce-1f15facb7ab1\\\\scratchpad\\\\crop-hero.ps1\")",
+      "PowerShell(powershell -NoProfile -ExecutionPolicy Bypass -File \"C:\\\\Users\\\\1he\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\c--Users-1he-singida-fresh\\\\9ce4b554-9412-41b1-81ce-1f15facb7ab1\\\\scratchpad\\\\crop-sizes.ps1\")",
+      "PowerShell(\"=== LINT ===\")",
+      "PowerShell(\"=== TSC ===\")",
+      "PowerShell(Stop-Process -Id 18604,16396,16940 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Move-Item -Force \"c:\\\\Users\\\\1he\\\\singida-fresh\\\\public\\\\1 ltr.jpeg\" \"c:\\\\Users\\\\1he\\\\singida-fresh\\\\public\\\\1l-lifestyle.jpg\")",
+      "PowerShell(Stop-Process -Id 16336,17240,4296 -Force -ErrorAction SilentlyContinue)",
+      "PowerShell(Rename-Item -Path \"c:\\\\Users\\\\1he\\\\singida-fresh\\\\public\\\\hero-products.jpg\" -NewName \"hero-products.jpeg\")",
+      "PowerShell(Move-Item -Path \"c:\\\\Users\\\\1he\\\\singida-fresh\\\\public\\\\10 ltr.jpeg\" -Destination \"c:\\\\Users\\\\1he\\\\singida-fresh\\\\public\\\\sizes\\\\10l-bucket.jpg\" -Force)"
+    ]
+  }
+}

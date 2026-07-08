@@ -17,6 +17,8 @@ export interface ProductSize {
   price: number;
   unitNote?: string;
   minQty?: number;
+  comingSoon?: boolean;
+  image?: string;
 }
 
 export interface Product {
@@ -87,6 +89,9 @@ export interface WholesaleRequest {
   region: string;
   buyerType: BuyerType;
   monthlyVolume: string;
+  productName?: string;
+  sizeLabel?: string;
+  cartons?: string;
   message?: string;
   status: "new" | "contacted" | "closed";
 }
@@ -103,14 +108,4 @@ export interface DistributorApplication {
   region: string;
   monthlyDemand: string;
   status: "new" | "reviewing" | "approved" | "rejected";
-}
-
-export interface Recipe {
-  slug: string;
-  title: string;
-  excerpt: string;
-  image: string;
-  category: string;
-  readTime: string;
-  content: string[];
 }

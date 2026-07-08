@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
+import { ProductsHero } from "@/components/products/ProductsHero";
+import { ProductCategoryBlocks } from "@/components/products/ProductCategoryBlocks";
 import { ProductCatalog } from "@/components/products/ProductCatalog";
 import { getStoreProducts } from "@/lib/store/server-store";
 
@@ -16,17 +17,16 @@ export const metadata: Metadata = {
 export default function ProductsPage() {
   const products = getStoreProducts();
   return (
-    <section className="py-14">
-      <Container>
-        <SectionHeading
-          eyebrow="Catalog"
-          title="Shop Singida Fresh Refined Sunflower Oil"
-          description="Retail bottles for the home, wholesale cartons for shops and hotels, and industrial bulk for manufacturers."
-        />
-        <Suspense>
-          <ProductCatalog products={products} />
-        </Suspense>
-      </Container>
-    </section>
+    <>
+      <ProductsHero />
+      <ProductCategoryBlocks />
+      <section className="pb-20 pt-4 sm:pb-24">
+        <Container size="wide">
+          <Suspense>
+            <ProductCatalog products={products} />
+          </Suspense>
+        </Container>
+      </section>
+    </>
   );
 }

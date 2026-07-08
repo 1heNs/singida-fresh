@@ -11,10 +11,11 @@ export const products: Product[] = [
     image: "/images/products/retail-bottle.jpg",
     badges: ["100% Pure Quality", "Cholesterol Free", "Rich in Vitamin E", "Healthy for Your Family"],
     sizes: [
-      { id: "500ml", label: "500ml Bottle", liters: 0.5, price: 4500 },
-      { id: "1l", label: "1 Litre Bottle", liters: 1, price: 7500 },
-      { id: "3l", label: "3 Litre Bottle", liters: 3, price: 21500 },
-      { id: "5l", label: "5 Litre Jerrycan", liters: 5, price: 35000 },
+      { id: "1l", label: "1 Litre Bottle", liters: 1, price: 7500, image: "/products.png" },
+      { id: "3l", label: "3 Litre Bottle", liters: 3, price: 21500, image: "/sizes/3l.jpg" },
+      { id: "5l", label: "5 Litre Jerrycan", liters: 5, price: 35000, image: "/sizes/5l.jpg" },
+      { id: "8.5kg-bucket", label: "8.5kg Bucket", liters: 9.2, price: 63000, image: "/sizes/8.5kg-bucket.jpg" },
+      { id: "8.5kg-jerrycan", label: "8.5kg Jerrycan", liters: 9.2, price: 63000, image: "/sizes/8.5kg-jerrycan.jpg" },
     ],
   },
   {
@@ -27,10 +28,15 @@ export const products: Product[] = [
     image: "/images/products/wholesale-carton.jpg",
     badges: ["Bulk Discounts", "Fast Branch Delivery", "Dedicated Account Support"],
     sizes: [
-      { id: "carton-12x1l", label: "Carton of 12 x 1L", liters: 12, price: 84000, minQty: 5 },
-      { id: "carton-6x3l", label: "Carton of 6 x 3L", liters: 18, price: 123000, minQty: 5 },
-      { id: "10l", label: "10 Litre Jerrycan", liters: 10, price: 68000, minQty: 10 },
-      { id: "20l", label: "20 Litre Jerrycan", liters: 20, price: 132000, minQty: 10 },
+      { id: "carton-12x1l", label: "Carton of 12 x 1L", liters: 12, price: 84000, minQty: 5, image: "/sizes/carton-12x1l.jpg" },
+      { id: "carton-6x3l", label: "Carton of 6 x 3L", liters: 18, price: 123000, minQty: 5, image: "/sizes/carton-6x3l.jpg" },
+      { id: "carton-4x5l", label: "Carton of 4 x 5L", liters: 20, price: 132000, minQty: 5, image: "/sizes/carton-4x5l.jpg" },
+      { id: "10l-bucket", label: "10 Litre Bucket", liters: 10, price: 68000, minQty: 10, image: "/sizes/10l-bucket.jpg" },
+      { id: "10l-jerrycan", label: "10 Litre Jerrycan", liters: 10, price: 68000, minQty: 10, comingSoon: true },
+      { id: "17kg-bucket", label: "17kg Bucket", liters: 18.5, price: 126000, minQty: 10, image: "/sizes/17kg-bucket.jpg" },
+      { id: "17kg-jerrycan", label: "17kg Jerrycan", liters: 18.5, price: 126000, minQty: 10, image: "/sizes/17kg-jerrycan.jpg" },
+      { id: "20l-bucket", label: "20 Litre Bucket", liters: 20, price: 132000, minQty: 10, image: "/sizes/20l-bucket.jpg" },
+      { id: "20l-jerrycan", label: "20 Litre Jerrycan", liters: 20, price: 132000, minQty: 10, image: "/sizes/20l-jerrycan.jpg" },
     ],
   },
   {
@@ -44,8 +50,8 @@ export const products: Product[] = [
     badges: ["Custom Volumes", "Contract Pricing", "Scheduled Delivery"],
     requestQuoteOnly: true,
     sizes: [
-      { id: "20l-bulk", label: "20 Litre Jerrycan (Bulk Order)", liters: 20, price: 0, unitNote: "Request quote" },
-      { id: "210l-drum", label: "210 Litre Drum", liters: 210, price: 0, unitNote: "Request quote" },
+      { id: "20l-bulk", label: "20 Litre Jerrycan (Bulk Order)", liters: 20, price: 0, unitNote: "Request quote", image: "/process/packaging.jpg" },
+      { id: "210l-drum", label: "210 Litre Drum", liters: 210, price: 0, comingSoon: true },
     ],
   },
 ];
